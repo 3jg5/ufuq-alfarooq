@@ -57,6 +57,36 @@ main{min-width:0;padding:28px clamp(18px,4vw,54px) 50px}.topbar{display:flex;jus
 </div></div>
 </section>
 <div class="footer">أُفُق الفاروق · معاينة واجهة مستقلة — لا تتصل بحسابات الطلاب أو قاعدة البيانات</div>
+
+<section id="module-stage" hidden style="margin-top:28px">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px">
+  <div><div class="eyebrow">استكشف خدمات المنصة</div><h2 id="module-title" class="page-title"></h2></div>
+  <button id="module-back" style="border:1px solid #dce5dc;background:#fff;color:#214d38;padding:9px 14px;border-radius:10px;cursor:pointer">← لوحة التعلّم</button>
+ </div>
+ <div id="module-content" class="panel" style="min-height:260px"></div>
+</section>
+<script>
+const navItems=[...document.querySelectorAll('.nav a')];
+const dashboardSelectors=['.topbar','.welcome','.section-head','.stats','.content-grid'];
+const stage=document.getElementById('module-stage');
+const title=document.getElementById('module-title');
+const content=document.getElementById('module-content');
+const modules=[
+ {name:'الرئيسية',icon:'⌂',desc:'لوحة التعلّم ومؤشرات الإنجاز',items:['ملخص تقدّمك','هدفك الأسبوعي','المواد الدراسية']},
+ {name:'موادي الدراسية',icon:'▤',desc:'مساحة مرتبة لمتابعة المواد والموارد الدراسية',items:['اختيار المواد حسب الصف والمسار','متابعة تقدّم كل مادة','الوصول إلى الملخصات والاختبارات']},
+ {name:'المهام والواجبات',icon:'✓',desc:'نظّم واجباتك وتابع ما أنجزته',items:['إضافة مهمة جديدة','تحديد المادة والموعد','وضع علامة عند إكمال المهمة']},
+ {name:'خطة المذاكرة',icon:'◷',desc:'خطط أسبوعك الدراسي بخطوات واضحة',items:['إضافة جلسة مذاكرة','تحديد التاريخ والمادة','متابعة المهام المتكررة']},
+ {name:'الاختبارات القصيرة',icon:'▥',desc:'تدرب واختبر فهمك',items:['اختبارات اللغة الإنجليزية','بنوك الأسئلة والاختبارات المتاحة','متابعة نتائج التدريب']},
+ {name:'الملخصات والملفات',icon:'✧',desc:'مكتبة المصادر التعليمية حسب المادة',items:['الاختبارات النهائية والقصيرة','الملخصات الشاملة','الكتب المدرسية والأدلة','المقاطع التعليمية']},
+ {name:'إنجازاتي',icon:'◎',desc:'تابع إنجازاتك وتقدمك الدراسي',items:['سجل الدرجات','مستوى الإنجاز','الأهداف الأسبوعية']}
+];
+function showDashboard(){dashboardSelectors.forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.hidden=false));stage.hidden=true;navItems.forEach(a=>a.classList.remove('active'));navItems[0].classList.add('active')}
+function showModule(index){const m=modules[index]||modules[0];if(index===0){showDashboard();return}dashboardSelectors.forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.hidden=true));stage.hidden=false;title.textContent=m.name;content.innerHTML='<p style="color:#718076;margin:0 0 18px">'+m.desc+'</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">'+m.items.map((item,i)=>'<article style="padding:18px;border:1px solid #e6ece6;border-radius:14px;background:#fbfcfa"><div style="color:#b18e4e;font-size:20px;margin-bottom:8px">'+m.icon+'</div><b style="font-size:14px;color:#214b36">'+item+'</b><p style="font-size:11px;color:#829087;line-height:1.7;margin:7px 0 0">جزء من خدمات أُفُق الفاروق — هذه معاينة شكلية.</p></article>').join('')+'</div><p style="margin-top:20px;padding:12px;background:#f5f1e8;border-radius:10px;color:#806a42;font-size:12px">تنبيه: عناصر هذه الصفحة للمعاينة البصرية فقط، ولا تحفظ بيانات ولا تتصل بحساب طالب.</p>';navItems.forEach((a,i)=>a.classList.toggle('active',i===index))}
+navItems.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();showModule(i)}));
+document.getElementById('module-back').addEventListener('click',showDashboard);
+document.querySelector('.welcome button').addEventListener('click',()=>showModule(2));
+document.querySelectorAll('.section-head a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showModule(1)}));
+</script>
 </main>
 </div>
 </body>
