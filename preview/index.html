@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أُفُق الفاروق | معاينة التصميم المطوّر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#123d2d;--forest2:#1d5a40;--gold:#c7a66a;--ink:#1c2c25;--muted:#748178;--paper:#f5f7f3;--line:#e5ebe5;--white:#fff;--mint:#eaf2ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif}button{font:inherit}.layout{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}aside{background:var(--forest);color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:44px;height:44px;border:1px solid #bda36d;border-radius:14px;display:grid;place-items:center;color:#e5c98d;font-family:Manrope;font-weight:800;font-size:20px}.brand strong{display:block;font-size:18px}.brand small{color:#b8c9bf;font-size:11px}.nav-label{font-size:11px;color:#9db5a7;padding:0 13px;margin-bottom:8px}.nav{display:grid;gap:6px}.nav a{color:#d8e3dc;text-decoration:none;padding:12px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;font-size:14px}.nav a.active,.nav a:hover{background:#ffffff16;color:#fff}.nav a.active{border-right:3px solid var(--gold)}.nav-icon{width:20px;text-align:center;color:#d7bd83}.side-note{margin-top:auto;border:1px solid #ffffff22;background:#ffffff0d;border-radius:16px;padding:16px;color:#dce8df;font-size:12px;line-height:1.8}.side-note b{color:#e5c98d;display:block;font-size:14px;margin-bottom:4px}
+main{min-width:0;padding:28px clamp(18px,4vw,54px) 50px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:5px}.page-title{font-size:24px;margin:0;color:var(--forest);font-weight:700}.profile{display:flex;align-items:center;gap:11px}.avatar{width:42px;height:42px;border-radius:50%;background:#e6ede6;color:var(--forest);display:grid;place-items:center;font-weight:700}.profile b{display:block;font-size:13px}.profile small{color:var(--muted);font-size:11px}.demo{font-size:11px;color:#866a36;background:#f4eddf;border:1px solid #e8dcc4;padding:7px 11px;border-radius:30px;margin-right:14px;white-space:nowrap}
+.welcome{background:linear-gradient(115deg,#123d2d,#245b43);color:#fff;border-radius:22px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden;box-shadow:0 16px 34px #123d2d18}.welcome:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff15;border-radius:50%;left:5%;top:-130px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.welcome .tag{color:#e5c98d;font-size:12px;margin-bottom:10px}.welcome h2{font-size:clamp(21px,3vw,30px);margin:0 0 8px}.welcome p{color:#d0ded4;margin:0;font-size:13px}.welcome button{background:var(--gold);color:#183b2c;border:0;padding:11px 18px;border-radius:11px;font-weight:700;white-space:nowrap;cursor:pointer;z-index:1}.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px}.section-head h3{font-size:17px;margin:0;color:var(--forest)}.section-head a{color:var(--forest2);font-size:12px;text-decoration:none;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;min-height:112px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:var(--forest)}.stat strong{display:block;font-family:Manrope,"IBM Plex Sans Arabic";font-size:25px;color:var(--forest);margin-top:9px}.stat small{font-size:11px;color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.subject-list{display:grid;gap:10px}.subject{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #edf0ec;border-radius:13px}.subject-symbol{width:40px;height:40px;border-radius:12px;background:#eef3ee;display:grid;place-items:center;font-size:18px}.subject-info{flex:1;min-width:0}.subject-info b{display:block;font-size:13px}.subject-info small{font-size:11px;color:var(--muted)}.subject-count{font-size:11px;color:var(--forest2);background:#edf4ee;padding:5px 9px;border-radius:20px}.progress{height:6px;background:#edf0ec;border-radius:8px;margin-top:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--forest2);border-radius:8px}.goal{background:#fbfaf6;border:1px solid #eee8dc;border-radius:14px;padding:16px;margin-bottom:14px}.goal small{color:#8c7448}.goal b{display:block;margin:6px 0 10px;font-size:14px}.goal .progress i{background:var(--gold)}.week{display:grid;gap:12px}.day{display:flex;gap:12px;align-items:center}.day-date{width:39px;height:42px;border-radius:11px;background:#eff3ef;display:grid;place-items:center;color:var(--forest);font-size:12px;font-weight:700}.day-text{flex:1}.day-text b{font-size:12px;display:block}.day-text small{font-size:11px;color:var(--muted)}.status{font-size:10px;color:#477452;background:#edf5ed;padding:5px 8px;border-radius:20px}.footer{text-align:center;color:#96a198;font-size:11px;margin-top:28px}
+@media(max-width:950px){.layout{grid-template-columns:78px minmax(0,1fr)}aside{padding:22px 10px;align-items:center}.brand{padding:0}.brand>div:last-child,.nav-label,.nav a span:last-child,.side-note{display:none}.nav{width:100%}.nav a{justify-content:center;padding:13px 4px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.layout{display:block}aside{display:none}main{padding:20px 15px 35px}.topbar{margin-bottom:22px}.page-title{font-size:19px}.demo{display:none}.welcome{padding:23px;align-items:flex-start;flex-direction:column}.welcome button{width:100%}.stats{gap:9px}.stat{padding:13px;min-height:100px}.stat strong{font-size:22px}.panel{padding:15px}.section-head{margin-top:24px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="brand"><div class="brand-mark">أف</div><div><strong>أُفُق الفاروق</strong><small>منصة التعلّم والإنجاز</small></div></div>
+<div><div class="nav-label">القائمة الرئيسية</div><nav class="nav">
+<a class="active" href="#"><span class="nav-icon">⌂</span><span>الرئيسية</span></a>
+<a href="#"><span class="nav-icon">▤</span><span>موادي الدراسية</span></a>
+<a href="#"><span class="nav-icon">✓</span><span>المهام والواجبات</span></a>
+<a href="#"><span class="nav-icon">◷</span><span>خطة المذاكرة</span></a>
+<a href="#"><span class="nav-icon">▥</span><span>الاختبارات القصيرة</span></a>
+<a href="#"><span class="nav-icon">✧</span><span>الملخصات والملفات</span></a>
+<a href="#"><span class="nav-icon">◎</span><span>إنجازاتي</span></a>
+</nav></div>
+<div class="side-note"><b>مساحتك نحو التميّز</b>خطوة صغيرة كل يوم تصنع فرقاً كبيراً في رحلتك الدراسية.</div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">الأحد، مساحة الطالب</div><h1 class="page-title">لوحة التعلّم</h1></div><div class="profile"><span class="demo">معاينة تصميم · بيانات تجريبية</span><div class="avatar">ط</div><div><b>مرحباً بك 👋</b><small>طالب أُفُق الفاروق</small></div></div></header>
+<section class="welcome"><div><div class="tag">✦ رحلتك تبدأ بخطوة</div><h2>أهلاً بك في أُفُق الفاروق</h2><p>نظّم وقتك، تابع تقدّمك، واجعل كل إنجاز يقربك من هدفك.</p></div><button type="button">ابدأ إنجاز اليوم ←</button></section>
+<div class="section-head"><h3>ملخّص تقدّمك</h3><a href="#">عرض التفاصيل</a></div>
+<section class="stats">
+<div class="stat"><div class="stat-top"><span>المهام المكتملة</span><span class="stat-icon">✓</span></div><strong>12</strong><small>من أصل 16 مهمة</small></div>
+<div class="stat"><div class="stat-top"><span>ساعات المذاكرة</span><span class="stat-icon">◷</span></div><strong>08</strong><small>هذا الأسبوع</small></div>
+<div class="stat"><div class="stat-top"><span>نقاط الإنجاز</span><span class="stat-icon">✧</span></div><strong>240</strong><small>نقاط تجريبية للعرض</small></div>
+<div class="stat"><div class="stat-top"><span>أيام الاستمرارية</span><span class="stat-icon">♧</span></div><strong>5</strong><small>أيام متتالية</small></div>
+</section>
+<div class="section-head"><h3>مساحتك الدراسية</h3><a href="#">جميع المواد ←</a></div>
+<section class="content-grid">
+<div class="panel"><div class="section-head" style="margin:0 0 15px"><h3>المواد الدراسية</h3><span style="font-size:11px;color:#89958c">متابعة سريعة</span></div><div class="subject-list">
+<div class="subject"><div class="subject-symbol">📘</div><div class="subject-info"><b>اللغة العربية</b><small>3 مهام متبقية</small><div class="progress"><i style="width:72%"></i></div></div><span class="subject-count">72%</span></div>
+<div class="subject"><div class="subject-symbol">🧪</div><div class="subject-info"><b>الكيمياء</b><small>مراجعة الوحدة الحالية</small><div class="progress"><i style="width:54%"></i></div></div><span class="subject-count">54%</span></div>
+<div class="subject"><div class="subject-symbol">🌍</div><div class="subject-info"><b>هذا وطني</b><small>مهمة واحدة متبقية</small><div class="progress"><i style="width:86%"></i></div></div><span class="subject-count">86%</span></div>
+<div class="subject"><div class="subject-symbol">➗</div><div class="subject-info"><b>الرياضيات</b><small>تابع خطتك لهذا الأسبوع</small><div class="progress"><i style="width:40%"></i></div></div><span class="subject-count">40%</span></div>
+</div></div>
+<div class="panel"><div class="section-head" style="margin:0 0 15px"><h3>هدفك الأسبوعي</h3><span style="color:#b08e50">✧</span></div><div class="goal"><small>هدفك لهذا الأسبوع</small><b>إنجاز 15 ساعة مذاكرة</b><div class="progress"><i style="width:62%"></i></div><small style="display:block;margin-top:8px">9.3 من 15 ساعة · 62%</small></div><div class="section-head" style="margin:18px 0 12px"><h3 style="font-size:14px">القادم في خطتك</h3><a href="#">عرض الخطة</a></div><div class="week">
+<div class="day"><div class="day-date">٢٨<br>ديس</div><div class="day-text"><b>مراجعة الكيمياء</b><small>ملخص الوحدة + أسئلة</small></div><span class="status">اليوم</span></div>
+<div class="day"><div class="day-date">٢٩<br>ديس</div><div class="day-text"><b>حل تدريبات الرياضيات</b><small>جلسة مراجعة</small></div></div>
+<div class="day"><div class="day-date">٣٠<br>ديس</div><div class="day-text"><b>اختبار قصير</b><small>قياس مستوى الاستيعاب</small></div></div>
+</div></div>
+</section>
+<div class="footer">أُفُق الفاروق · معاينة واجهة مستقلة — لا تتصل بحسابات الطلاب أو قاعدة البيانات</div>
+</main>
+</div>
+</body>
+</html>
